@@ -43,4 +43,4 @@ Los créditos y enlaces de cada fotografía procedente de Wikimedia Commons se i
 
 
 ## Actualización: idiomas y estadísticas
-Selector Español (predeterminado), English e Italiano junto al tema. Las traducciones funcionan sin conexión. El progreso previo del navegador se conserva. Estadísticas opcionales mediante Supabase ya configurado; si el jugador acepta, los datos de uso se sincronizan automáticamente. No se envían nombres ni correos.
+Selector Español (predeterminado), English e Italiano junto al tema. Las traducciones funcionan sin conexión. El progreso previo del navegador se conserva. Estadísticas opcionales mediante Supabase ya configurado; por defecto se comparten datos de juego con el nombre o apodo elegido, con exclusión desde el inicio; se conserva la preferencia anterior. Configura requireOptIn: true si necesitas aceptación expresa. No se envían correos. Puedes desactivar la casilla para no compartir nombres ni estadísticas.
