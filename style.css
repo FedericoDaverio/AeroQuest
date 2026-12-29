@@ -47,3 +47,47 @@ body>main:not([hidden]){flex:1 1 0;min-height:0;min-width:0;overflow:auto;oversc
 @media(max-width:700px){.menu-heading{flex-direction:row;align-items:center}.menu-heading p{font-size:12px}.menu-heading h1{font-size:24px}.overview{margin-bottom:8px;padding:6px 10px}.card-body .eyebrow{font-size:9px}.card-body h2{font-size:15px}.cards{gap:8px}.hero h1{font-size:clamp(35px,8vw,52px)}.hero-content{padding:18px}.quiz-stage{display:flex;flex-direction:column;padding:7px 9px;gap:7px}.question-visual,.question-visual.logo{flex:1 1 0;min-height:70px;height:auto}.question-visual.logo img{max-height:100%;max-width:130px}.quiz-card,.quiz-stage.trivia .quiz-card{flex:0 1 auto;height:auto;max-height:75%;padding:10px}.quiz-card h2{font-size:19px}.choice{min-height:34px;font-size:13px;padding:5px}.choice b{width:23px;height:23px;flex-basis:23px}.quiz-stage.trivia .quiz-card{max-height:100%}.image-credit{font-size:9px;padding:3px 6px}.hangar-bar{gap:5px}.view-controls{width:auto}.part-question{top:7px}.view-hint{font-size:10px}}
 @media(max-height:520px){.card-body p,.card-body .eyebrow,.menu-heading p{display:none}.overview{padding:5px 10px}.card-image{min-height:20px}.quiz-card{padding:7px}.quiz-card h2{font-size:17px}.choice{min-height:30px;padding:4px}.hero small{display:none}}
 .hero-content{max-height:100%;overflow:auto;overscroll-behavior:contain}
+
+/* Balanced full-viewport layout: navigation/settings only in the mission menu.
+   Game surfaces use the available width; artwork preserves its proportions. */
+body:has(#menu[hidden])>header{display:none!important}
+body:has(#game:not([hidden]))>footer{display:none!important}
+body>main:not([hidden]){width:100%;max-width:none;min-width:0}
+#welcome{padding:clamp(8px,1.6vw,26px)}
+#welcome .hero{max-width:none;width:100%;margin:0}
+#menu{max-width:none;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2.1vw,36px)}
+#menu>.menuTop,#menu>.menu-heading,#menu>.menuHead,#menu>.overview{width:100%;max-width:1480px;margin-inline:auto}
+#menu>.modes,#menu>.cards{width:100%;max-width:1480px;margin-inline:auto;gap:clamp(10px,1.4vw,22px)}
+@media(min-width:1101px) and (min-height:630px){
+ #menu>.modes,#menu>.cards{flex:0 1 auto;height:clamp(290px,62dvh,510px)}
+}
+@media(max-width:700px){#menu{justify-content:flex-start;padding:10px 12px}#menu>.modes,#menu>.cards{gap:8px}}
+/* In exceptional narrow/short viewports, only the relevant inner panel scrolls. */
+.mission-status{flex:none;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.mission-status p,.mission-status h2,.mission-status h3{margin:0}
+.mission-status button{flex-shrink:0}
+/* The response band belongs to the mission toolbar, not the image/3D panel. */
+#game .gamebar{padding:8px clamp(12px,2vw,30px)}
+#game .mission-status{background:var(--surface);border-bottom:1px solid var(--line);padding:0 clamp(12px,2vw,30px);z-index:5}
+#game .mission-status #feedback{margin:0;padding:8px 0;font-size:14px}
+#game .mission-status #feedback:empty{display:none}
+#game:has(#hangar[hidden]) .mission-status:has(#feedback:empty):has(#answerPanel[hidden]){display:none}
+#game:has(#hangar:not([hidden])) .quiz-status{display:none}
+#game:has(#hangar[hidden]) .part-status{display:none}
+#game .mission-status .answer-panel{border:0;border-radius:0;background:transparent;display:flex;align-items:center;gap:14px;padding:8px 0;margin:0}
+#game .mission-status .answer-panel>.eyebrow{display:none}
+#game .mission-status h3{font-size:clamp(15px,2vw,21px);color:var(--green);flex:0 0 auto}
+#game .mission-status #explanation,#game .mission-status #partExplanation{flex:1;min-width:0;font-size:14px;line-height:1.35;max-height:18dvh;overflow:auto;margin:0}
+#game .mission-status .primary{width:auto;white-space:nowrap;padding:9px 14px}
+#game .mission-status .part-status{display:flex;align-items:center;gap:12px;padding:8px 0}
+#game .mission-status #partFeedback{font-size:14px;line-height:1.35}
+#game .mission-status #partAnswer:not([hidden]){display:flex;flex:1;align-items:center;gap:12px}
+#game .quiz-stage{max-width:none;width:100%;padding:clamp(8px,1.5vw,22px);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(10px,1.4vw,22px)}
+#game .quiz-stage.trivia{grid-template-columns:minmax(0, min(1120px,100%));justify-content:center}
+#game .quiz-card{justify-content:center}
+#game .quiz-stage.trivia .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+#game .question-visual img{max-width:100%;max-height:100%;object-fit:contain}
+#game .part-question{max-width:560px}
+@media(min-width:1101px){#menu .card-body{padding:18px}.hero-content{max-width:660px}}
+@media(max-width:700px){#game .mission-status{padding:0 10px}#game .mission-status .answer-panel{flex-wrap:wrap;gap:5px;padding:6px 0}#game .mission-status h3{font-size:15px}#game .mission-status #explanation{flex-basis:55%;font-size:12px;max-height:14dvh}#game .mission-status .primary{font-size:12px;padding:7px 9px}#game .mission-status .part-status{flex-wrap:wrap;gap:5px;padding:5px 0}#game .mission-status #partFeedback,#game .mission-status #partExplanation{font-size:12px}#game .quiz-stage{display:flex;flex-direction:column;padding:7px 9px;gap:7px}#game .quiz-card{justify-content:flex-start}#game .quiz-stage.trivia .choices{grid-template-columns:1fr}}
+#game .quiz-card{justify-content:safe center}
